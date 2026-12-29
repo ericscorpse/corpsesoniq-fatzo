@@ -1,0 +1,19 @@
+[package]
+name = "fizmo-engine"
+version = "1.0.0"
+edition = "2024"
+license = "MIT"
+
+[lib]
+crate-type = ["staticlib"]
+
+[dependencies]
+gizmo-core = { git = "https://github.com/zerosize-audio/gizmo", rev = "80c2bea9925a5f14f96a62b9727a75b6848a52b6" }
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+panic = "unwind"
+
+[workspace]

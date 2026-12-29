@@ -1,0 +1,14 @@
+diff --git a/tools/build.py b/tools/build.py
+index 9763dbf..32aa8ec 100644
+--- a/tools/build.py
++++ b/tools/build.py
+@@ -424,6 +424,9 @@ class Builder:
+     # --- running the compiler ----------------------------------------------
+     def compile(self, label, argv, output, allow_version_script_retry=False):
+         """Runs a compiler command line. Prints compiler output verbatim. Raises BuildError on failure."""
++        extra = os.path.join(self.project, "lib", label + ".a")   # prebuilt engine library, if the project has one
++        if os.path.isfile(extra):
++            argv = argv + [extra] + ([] if label != "native" else ["-lunwind"])
+         os.makedirs(os.path.dirname(output), exist_ok=True)
+         log("  [%s] compiling %d source file%s -> %s" % (
+             label, len(self.sources), "" if len(self.sources) == 1 else "s", os.path.relpath(output, self.project)))

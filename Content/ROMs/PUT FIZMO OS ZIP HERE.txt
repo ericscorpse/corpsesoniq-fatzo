@@ -1,0 +1,1 @@
+Put your Ensoniq FIZMO OS v1.10 flash update.zip in this folder. Leave it zipped.

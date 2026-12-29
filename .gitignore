@@ -1,0 +1,10 @@
+build/
+dist/
+lib/
+engine/target/
+__pycache__/
+Content/Log/
+Content/ROMs/*
+!Content/ROMs/*.txt
+Content/Saved/*
+!Content/Saved/README.txt
